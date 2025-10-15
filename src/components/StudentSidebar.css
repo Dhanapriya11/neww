@@ -1,0 +1,388 @@
+/* Hamburger Menu Button */
+.student-hamburger-menu {
+  position: fixed;
+  top: 20px;
+  left: 20px;
+  z-index: 1000;
+  background: #1a2a6c;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  width: 40px;
+  height: 40px;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+  transition: all 0.3s ease;
+}
+
+.student-hamburger-menu:hover {
+  background: #2c3e50;
+  transform: scale(1.1);
+}
+
+/* Student Sidebar */
+.student-sidebar {
+  width: 280px;
+  height: 100vh;
+  background: linear-gradient(135deg,
+      rgba(26, 42, 108, 0.95) 0%,
+      rgba(44, 62, 80, 0.95) 50%,
+      rgba(15, 23, 42, 0.95) 100%);
+  color: white;
+  position: fixed;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  overflow-y: auto;
+  overflow-x: hidden;
+  box-shadow:
+    4px 0 30px rgba(0, 0, 0, 0.6),
+    inset -1px 0 0 rgba(255, 255, 255, 0.1);
+  z-index: 1000;
+  display: flex;
+  flex-direction: column;
+  transition: all 0.3s ease;
+  margin: 0;
+  padding: 0;
+  transform: translateX(0);
+  will-change: transform, width;
+  backdrop-filter: blur(20px);
+  border-right: 1px solid rgba(255, 255, 255, 0.15);
+}
+
+.student-sidebar.collapsed {
+  width: 80px;
+}
+
+.student-sidebar.collapsed .student-sidebar-header h2,
+.student-sidebar.collapsed .student-sidebar-header p,
+.student-sidebar.collapsed .menu-text,
+.student-sidebar.collapsed .submenu-arrow,
+.student-sidebar.collapsed .student-sidebar-footer {
+  display: none;
+}
+
+.student-sidebar.collapsed .student-sidebar-nav a {
+  justify-content: center;
+  padding: 16px 10px;
+}
+
+.student-sidebar-header {
+  padding: 30px 20px;
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.3) 0%,
+      rgba(0, 0, 0, 0.1) 100%);
+  text-align: center;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.student-sidebar-header::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(0, 180, 219, 0.1) 0%,
+      rgba(0, 131, 176, 0.05) 100%);
+  pointer-events: none;
+}
+
+.student-sidebar-header h2 {
+  margin: 0;
+  font-size: 1.8em;
+  font-weight: 800;
+  background: linear-gradient(135deg, #00b4db 0%, #0083b0 50%, #667eea 100%);
+  -webkit-background-clip: text;
+  -webkit-text-fill-color: transparent;
+  background-clip: text;
+  text-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+  position: relative;
+  z-index: 1;
+}
+
+.student-sidebar-header p {
+  margin: 8px 0 0;
+  font-size: 0.9em;
+  color: #a0a0a0;
+}
+
+.student-sidebar-nav {
+  flex: 1;
+  overflow-y: auto;
+}
+
+.student-sidebar-nav ul {
+  list-style-type: none;
+  padding: 20px 0;
+  margin: 0;
+}
+
+.student-sidebar-nav li {
+  border-bottom: 1px solid rgba(255, 255, 255, 0.08);
+  position: relative;
+}
+
+.student-sidebar-nav li:last-child {
+  border-bottom: none;
+}
+
+.student-sidebar-nav a {
+  display: flex;
+  align-items: center;
+  padding: 18px 25px;
+  color: rgba(255, 255, 255, 0.8);
+  text-decoration: none;
+  transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+  font-size: 16px;
+  font-weight: 500;
+  position: relative;
+  border-radius: 0 25px 25px 0;
+  margin-right: 15px;
+  backdrop-filter: blur(10px);
+}
+
+.student-sidebar-nav a:hover {
+  background: linear-gradient(135deg,
+      rgba(255, 255, 255, 0.15) 0%,
+      rgba(0, 180, 219, 0.1) 100%);
+  color: white;
+  padding-left: 35px;
+  transform: translateX(5px);
+  box-shadow:
+    0 4px 15px rgba(0, 180, 219, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.1);
+}
+
+.student-sidebar-nav a:hover .menu-icon {
+  transform: scale(1.15) rotate(5deg);
+  color: #00b4db;
+}
+
+.student-sidebar-nav a.active {
+  background: linear-gradient(135deg,
+      rgba(0, 180, 219, 0.25) 0%,
+      rgba(0, 131, 176, 0.2) 50%,
+      rgba(102, 126, 234, 0.15) 100%);
+  color: white;
+  border-left: 4px solid #00b4db;
+  box-shadow:
+    0 6px 20px rgba(0, 180, 219, 0.3),
+    inset 0 1px 0 rgba(255, 255, 255, 0.2);
+  transform: translateX(8px);
+}
+
+.student-sidebar-nav a.active .menu-icon {
+  color: #00b4db;
+  transform: scale(1.1);
+}
+
+.student-sidebar-nav .menu-icon {
+  margin-right: 15px;
+  transition: all 0.3s ease;
+  width: 20px;
+  height: 20px;
+  text-align: center;
+  font-size: 1.2em;
+  flex-shrink: 0;
+}
+
+.student-sidebar-nav a:hover .menu-icon {
+  color: #00b4db;
+}
+
+.menu-text {
+  flex: 1;
+}
+
+/* Submenu styles */
+.has-submenu {
+  position: relative;
+}
+
+.submenu-header {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 20px;
+  color: rgba(255, 255, 255, 0.8);
+  cursor: pointer;
+  transition: all 0.2s ease;
+}
+
+.submenu-header:hover {
+  background: rgba(255, 255, 255, 0.1);
+  color: white;
+}
+
+.submenu-title {
+  display: flex;
+  align-items: center;
+}
+
+.submenu-arrow {
+  transition: transform 0.3s ease;
+}
+
+.has-submenu.open .submenu-arrow {
+  transform: rotate(180deg);
+}
+
+.submenu {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height 0.3s ease;
+  background: rgba(0, 0, 0, 0.1);
+}
+
+.has-submenu.open .submenu {
+  max-height: 500px;
+  /* Adjust based on your content */
+}
+
+.submenu a {
+  padding-left: 55px;
+  /* icon width + margin + extra padding */
+}
+
+/* Collapsed state */
+.student-sidebar.collapsed .menu-text,
+.student-sidebar.collapsed .submenu-arrow {
+  display: none;
+}
+
+.student-sidebar.collapsed .menu-icon {
+  margin-right: 0;
+  font-size: 1.3em;
+  width: 24px;
+  height: 24px;
+}
+
+.student-sidebar.collapsed .sidebar-link {
+  justify-content: center;
+  padding: 18px 0;
+}
+
+.student-sidebar.collapsed .submenu-header {
+  justify-content: center;
+  padding: 18px 0;
+}
+
+/* Menu Item Content and Badge Styling */
+.menu-item-content {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
+.badge {
+  background: linear-gradient(135deg, #ff6b6b 0%, #ee5a24 50%, #ff4757 100%);
+  color: white;
+  font-size: 0.7rem;
+  font-weight: 800;
+  padding: 6px 10px;
+  border-radius: 15px;
+  min-width: 24px;
+  height: 24px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow:
+    0 4px 12px rgba(255, 107, 107, 0.4),
+    0 2px 4px rgba(0, 0, 0, 0.2),
+    inset 0 1px 0 rgba(255, 255, 255, 0.3);
+  animation: pulse 2s infinite;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  backdrop-filter: blur(10px);
+  position: relative;
+  overflow: hidden;
+}
+
+.badge::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg,
+      transparent,
+      rgba(255, 255, 255, 0.3),
+      transparent);
+  transition: left 0.5s;
+}
+
+.badge:hover::before {
+  left: 100%;
+}
+
+.badge:hover {
+  transform: scale(1.1);
+  box-shadow: 0 4px 12px rgba(255, 107, 107, 0.4);
+}
+
+@keyframes pulse {
+  0% {
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  }
+
+  50% {
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.6);
+  }
+
+  100% {
+    box-shadow: 0 2px 8px rgba(255, 107, 107, 0.3);
+  }
+}
+
+/* Footer */
+.student-sidebar-footer {
+  padding: 25px 20px;
+  text-align: center;
+  background: linear-gradient(135deg,
+      rgba(0, 0, 0, 0.4) 0%,
+      rgba(0, 0, 0, 0.2) 100%);
+  border-top: 1px solid rgba(255, 255, 255, 0.1);
+  backdrop-filter: blur(10px);
+  position: relative;
+}
+
+.student-sidebar-footer::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  background: linear-gradient(135deg,
+      rgba(0, 180, 219, 0.05) 0%,
+      rgba(0, 131, 176, 0.02) 100%);
+  pointer-events: none;
+}
+
+.student-sidebar-footer p {
+  margin: 0;
+  font-size: 0.85em;
+  color: rgba(255, 255, 255, 0.6);
+  font-weight: 500;
+  position: relative;
+  z-index: 1;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+  .student-sidebar {
+    width: 250px;
+  }
+
+  .student-sidebar.collapsed {
+    width: 60px;
+  }
+}
